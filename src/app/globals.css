@@ -3,112 +3,137 @@
 @tailwind utilities;
 
 :root {
-  /* SHARED FOUNDATION */
-  --color-bone: #e8e4df;
-  --color-text: #f0f0f0;
-  --tracking-widest: 0.3em;
-  --silk-ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
+  /* Backgrounds */
+  --color-bg: #0a0a0a;
+  --color-bg-raised: #121214;
+  --color-bg-elevated: #1a1a1e;
 
-/* 
- * CHRONO-PROTOCOLS OVERDRIVE 
- */
-
-/* DAWN (ALPHA): FROSTED VOID */
-[data-chrono="dawn"] {
-  --color-background: #080a0f;
-  --color-surface: #0d1117;
-  --color-border: #1e262f;
-  --color-text-muted: #5c6a7a;
-  --color-accent: #a5b4fc;
-  --glow-opacity: 0.15;
-}
-
-/* DAY (BETA): CLINICAL STERILITY */
-[data-chrono="day"] {
-  --color-background: #151515;
-  --color-surface: #1c1c1c;
-  --color-border: #333333;
-  --color-text-muted: #888888;
-  --color-accent: #ffffff;
-  --glow-opacity: 0.05;
-}
-
-/* DUSK (GAMMA): ARCHIVAL OBSIDIAN */
-[data-chrono="dusk"] {
-  --color-background: #0a0a0a;
+  /* Surfaces */
   --color-surface: #121214;
-  --color-border: #2a2a2e;
-  --color-text-muted: #6a6a6e;
-  --color-accent: #c0c0c0;
-  --glow-opacity: 0.1;
-}
+  --color-surface-hover: #1a1a1e;
+  --color-surface-active: #2a2a2e;
 
-/* NIGHT (DELTA): ABSOLUTE VOID */
-[data-chrono="night"] {
-  --color-background: #020203;
-  --color-surface: #050507;
-  --color-border: #111113;
-  --color-text-muted: #3a3a3e;
-  --color-accent: #4f4f4f;
-  --glow-opacity: 0.3;
+  /* Borders */
+  --color-border: #2a2a2e;
+  --color-border-subtle: #1a1a1e;
+
+  /* Text */
+  --color-text: #f0f0f0;
+  --color-text-muted: #6a6a6e;
+  --color-text-disabled: #3a3a3e;
+
+  /* Accent — use very sparingly, max 5% of area */
+  --color-accent: #c0c0c0;
+
+  /* Special */
+  --color-bone: #e8e4df;
+  --color-void: #050507;
+
+  /* Typography */
+  --font-sans: 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SF Mono', 'Menlo', monospace;
+
+  /* Tracking */
+  --tracking-widest: 0.2em;
+  --tracking-wider: 0.1em;
+  --tracking-wide: 0.05em;
+
+  /* Line heights */
+  --leading-tight: 1.0;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  /* Font weights */
+  --font-light: 300;
+  --font-regular: 400;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Border Radius */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  /* Motion */
+  --duration-fast: 100ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --duration-deliberate: 600ms;
+
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-deliberate: cubic-bezier(0.25, 0, 0.15, 1);
 }
 
 @layer base {
   body {
-    @apply antialiased overflow-x-hidden cursor-none;
-    background-color: var(--color-background);
+    @apply antialiased overflow-x-hidden;
+    background-color: var(--color-bg);
     color: var(--color-text);
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-weight: 300;
-    transition: background-color 1.5s var(--silk-ease), color 1.5s var(--silk-ease);
+    font-family: var(--font-sans);
+    font-weight: var(--font-light);
   }
 
-  body::before {
-    content: "";
-    @apply fixed inset-0 z-[9999] pointer-events-none opacity-[0.05];
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  }
-
-  body::after {
-    content: "";
-    @apply fixed inset-0 z-[1] pointer-events-none;
-    background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), transparent 0%, rgba(0,0,0,var(--glow-opacity)) 100%);
-    transition: background 0.1s linear;
+  * {
+    @apply box-border;
   }
 }
 
 @layer components {
-  .silk-transition {
-    transition: all 0.8s var(--silk-ease);
-  }
-
+  /* Typography utilities */
   .luxury-heading {
-    @apply text-bone uppercase tracking-[0.5em] font-light leading-[0.9];
+    @apply uppercase tracking-widest font-light leading-tight text-bone;
   }
 
   .button-ritual {
-    @apply relative border border-border px-12 py-5 text-[10px] tracking-[0.4em] uppercase text-bone overflow-hidden transition-all duration-700;
+    @apply relative border border-border px-12 py-5 text-[10px] tracking-widest uppercase text-bone overflow-hidden transition-all duration-300 hover:opacity-80 active:opacity-60;
   }
 
+  /* Image containers */
   .specimen-image-container {
-    @apply relative overflow-hidden bg-surface silk-transition;
-    box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+    @apply relative overflow-hidden bg-surface transition-all duration-300;
   }
 
   .specimen-image-container img {
-    @apply silk-transition duration-1000 grayscale;
-    filter: brightness(var(--img-brightness, 0.8));
+    @apply transition-all duration-500 grayscale;
   }
 
-  [data-chrono="night"] .specimen-image-container img { filter: brightness(0.2) grayscale(1); }
-  [data-chrono="dawn"] .specimen-image-container img { filter: brightness(0.6) sepia(0.2) hue-rotate(180deg); }
-  [data-chrono="day"] .specimen-image-container img { filter: brightness(0.95) contrast(1.1); }
-  
+  .specimen-image-container:hover img {
+    @apply opacity-90;
+  }
+
+  /* Vertical text for architectural marks */
   .bg-text-vertical {
     @apply fixed -left-12 top-1/2 -translate-y-1/2 rotate-90 text-[18vh] font-bold opacity-[0.03] pointer-events-none uppercase whitespace-nowrap z-0 select-none;
     letter-spacing: 0.4em;
     color: var(--color-accent);
-    transition: color 1.5s var(--silk-ease);
+  }
+
+  /* Focus ring for accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-bone ring-offset-2 ring-offset-bg;
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }

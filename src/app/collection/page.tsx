@@ -1,134 +1,69 @@
 'use client';
 
-import { motion, type Variants, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState } from 'react';
 import { SPECIMENS } from '@/lib/constants';
 import { ScrollReveal } from '@/components/ScrollReveal';
 
 /**
- * COLLECTION / — Page 2 & Luxury Overdrive
- * /arrange: Idea #2: Asymmetric Golden Grid.
- * /animate: Idea #3: X-Ray / Blueprint Hover.
+ * COLLECTION / — S12 Collection Grid
+ * Dark grid. No fluff. 3 columns desktop, 2 tablet, 1 mobile.
+ * 2px gap between images. Hover: opacity 0.9, number reveal.
  */
 export default function Collection() {
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
-
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.08, delayChildren: 0.3 }
-    }
-  };
-
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { duration: 1, ease: [0.22, 1, 0.36, 1] }
-    }
-  };
-
   return (
-    <div className="px-6 md:px-12 py-12 relative z-10">
-      <ScrollReveal>
-        <header className="mb-48 flex flex-col md:flex-row justify-between items-baseline gap-4">
-          <div className="space-y-6">
-            <h1 className="text-5xl md:text-7xl luxury-heading leading-[0.8] mb-4">The Specimens</h1>
-            <div className="flex items-center gap-4">
-              <div className="h-px w-12 bg-bone" />
-              <p className="text-xs text-text-muted tracking-[0.4em] uppercase">Archive_Ref: S12_GLOBAL</p>
-            </div>
+    <div className="min-h-screen bg-bg">
+      {/* Header */}
+      <header className="px-6 md:px-12 py-12 border-b border-border">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+          <Link 
+            href="/" 
+            className="text-[12px] tracking-wide uppercase text-text-muted hover:text-bone transition-colors"
+          >
+            ← Back
+          </Link>
+          <div className="text-center md:text-right space-y-2">
+            <h1 className="text-4xl md:text-5xl luxury-heading">S12</h1>
+            <p className="text-[12px] tracking-wide uppercase text-text-muted">MOTORSPORT COUTURE</p>
+            <p className="text-[10px] tracking-widest uppercase text-text-muted">30 looks · No restocks</p>
           </div>
-          <div className="technical-label text-[9px] opacity-30 uppercase font-mono">
-            Scanning_Sequence: Active
-          </div>
-        </header>
-      </ScrollReveal>
+        </div>
+      </header>
 
-      {/* Idea #2: Asymmetric Grid */}
-      <motion.div 
-        className="grid grid-cols-1 md:grid-cols-12 gap-1 md:gap-4"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        {SPECIMENS.map((look, index) => {
-          const isLarge = index % 3 === 0;
-          const gridSpan = isLarge ? 'md:col-span-8' : 'md:col-span-4';
-          const aspect = isLarge ? 'aspect-[16/10]' : 'aspect-[4/5]';
-
-          return (
-            <motion.div 
-              key={look.id} 
-              variants={itemVariants}
-              className={`${gridSpan} relative`}
-              onMouseEnter={() => setHoveredId(look.id)}
-              onMouseLeave={() => setHoveredId(null)}
+      {/* Grid — 3 cols desktop, 2 tablet, 1 mobile */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[2px] px-[2px] md:px-[2px]">
+        {SPECIMENS.map((look, index) => (
+          <ScrollReveal key={look.id} delay={index * 0.05}>
+            <Link 
+              href={`/collection/${look.id}`}
+              className="relative aspect-[4/5] bg-surface group block overflow-hidden"
             >
-              <Link 
-                href={`/collection/${look.id}`}
-                className={`relative ${aspect} block specimen-image-container group border border-transparent hover:border-bone/10 transition-all duration-700`}
-              >
-                {/* Main Image with theme-aware filtering via CSS class */}
-                <Image
-                  src={look.image}
-                  alt={look.name}
-                  fill
-                  className={`object-cover grayscale silk-transition duration-[1.2s] ${
-                    hoveredId === look.id ? 'opacity-20 scale-105' : ''
-                  }`}
-                  sizes={isLarge ? "1200px" : "600px"}
-                />
-                
-                {/* Idea #3: Blueprint Hover Overlay */}
-                <AnimatePresence>
-                  {hoveredId === look.id && (
-                    <motion.div 
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      className="absolute inset-0 z-10 p-12 pointer-events-none"
-                    >
-                      <svg className="w-full h-full stroke-bone/20 fill-none overflow-visible" viewBox="0 0 100 100">
-                        <motion.path 
-                          d="M0,0 L100,0 L100,100 L0,100 Z" 
-                          initial={{ pathLength: 0 }} 
-                          animate={{ pathLength: 1 }} 
-                          transition={{ duration: 1 }}
-                        />
-                        <path d="M50,0 L50,100 M0,50 L100,50" strokeWidth="0.1" strokeDasharray="2,2" />
-                        <circle cx="50" cy="50" r="40" strokeWidth="0.1" strokeDasharray="4,4" />
-                        <text x="5" y="10" className="fill-bone/40 font-mono text-[3px] uppercase">Specimen_Analysis: v2.4</text>
-                        <text x="5" y="95" className="fill-bone/40 font-mono text-[3px] uppercase">Node_Origin: {look.id}_MILAN</text>
-                      </svg>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+              <Image
+                src={look.image}
+                alt={look.name}
+                fill
+                className="object-cover grayscale transition-opacity duration-200 group-hover:opacity-90"
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              />
+              
+              {/* Look number — appears on hover at bottom-left */}
+              <div className="absolute bottom-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                <span className="text-[12px] font-mono tracking-widest text-bone">
+                  {look.id.padStart(2, '0')}
+                </span>
+              </div>
 
-                {/* Minimal Meta-data */}
-                <div className="absolute bottom-8 left-8 z-20 flex flex-col gap-2">
-                  <span className="font-mono text-[10px] text-bone tracking-widest opacity-40 group-hover:opacity-100 silk-transition">
-                    ID_{look.id}
-                  </span>
-                  <span className="text-[11px] text-bone tracking-[0.2em] uppercase opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 silk-transition">
-                    {look.name}
-                  </span>
+              {/* Sold out badge */}
+              {look.soldOut && (
+                <div className="absolute top-4 right-4 bg-bg/90 px-3 py-1 border border-border">
+                  <span className="text-[9px] tracking-widest uppercase text-text-muted">Sold Out</span>
                 </div>
-
-                {look.soldOut && (
-                  <div className="absolute top-8 right-8 bg-background/90 px-4 py-2 border border-border z-20">
-                    <span className="text-[9px] text-text-muted tracking-widest uppercase">Vaulted</span>
-                  </div>
-                )}
-              </Link>
-            </motion.div>
-          );
-        })}
-      </motion.div>
+              )}
+            </Link>
+          </ScrollReveal>
+        ))}
+      </div>
     </div>
   );
 }
