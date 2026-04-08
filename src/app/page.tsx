@@ -1,101 +1,84 @@
-import Image from "next/image";
+'use client';
 
+import { motion } from 'framer-motion';
+import Image from 'next/image';
+import { Navigation } from '@/components/Navigation';
+import { RitualButton } from '@/components/RitualButton';
+
+/**
+ * HOMEPAGE / — Page 1 Specification
+ * /enchant: 97% Maximalist feat Minimalist.
+ * /fix-home: Animate directly.
+ */
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
+    <div className="relative min-h-screen flex flex-col items-center justify-between py-12 px-6 overflow-hidden bg-background">
+      {/* Background Architectural Markings */}
+      <div className="bg-text-vertical opacity-[0.03]">MONOLITH</div>
+
+      {/* Massive Form - Hero Image */}
+      <motion.div 
+        className="relative w-full max-w-[1800px] h-[60vh] bg-surface overflow-hidden mt-12"
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
+      >
         <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
+          src="/images/landscape/Luxury_fashion_campaign_202604080631.jpeg"
+          alt="S12 Collection Campaign"
+          fill
+          className="object-cover grayscale brightness-75 hover:brightness-100 silk-transition duration-1000"
           priority
         />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+        {/* Technical Overlay */}
+        <div className="absolute top-8 left-8 flex flex-col gap-1">
+          <div className="w-12 h-[1px] bg-bone/20" />
+          <div className="text-[7px] font-mono text-bone/20 tracking-[0.5em] uppercase">Scan_Ref: 001_S12</div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+      </motion.div>
+
+      {/* Ritual Interaction Block */}
+      <div className="flex flex-col items-center text-center space-y-12 my-auto py-12">
+        <motion.div
+          className="text-4xl md:text-6xl luxury-heading"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
         >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+          S12.
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
         >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+          <RitualButton />
+        </motion.div>
+      </div>
+
+      <div className="w-full max-w-4xl pb-12">
+        <Navigation />
+      </div>
+
+      {/* Floating Coordinate Mark */}
+      <div className="absolute bottom-12 right-12 hidden lg:block">
+        <div className="text-[8px] tracking-[1em] text-text-muted/20 rotate-90 origin-right font-mono">
+          LAT: 45.4642 / LON: 9.1900
+        </div>
+      </div>
+
+      {/* Central Identifier - Floating subtlely */}
+      <motion.div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.05 }}
+        transition={{ duration: 2, delay: 1 }}
+      >
+        <h1 className="text-[25vw] font-black tracking-tighter-mono uppercase text-white select-none">
+          S12
+        </h1>
+      </motion.div>
     </div>
   );
 }
