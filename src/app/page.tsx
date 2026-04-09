@@ -8,7 +8,7 @@ import { RitualButton } from '@/components/RitualButton';
 /**
  * HOMEPAGE / — Page 1 Specification
  * /enchant: 97% Maximalist feat Minimalist.
- * /fix-home: Animate directly.
+ * /overdrive: Monolithic Background & Ritual Access.
  */
 export default function Home() {
   return (
@@ -27,7 +27,7 @@ export default function Home() {
           src="/images/landscape/Luxury_fashion_campaign_202604080631.jpeg"
           alt="S12 Collection Campaign"
           fill
-          className="object-cover grayscale brightness-75 hover:brightness-100 silk-transition duration-1000"
+          className="object-cover grayscale brightness-75 hover:brightness-100 transition-all duration-1000"
           priority
         />
         {/* Technical Overlay */}
@@ -38,7 +38,7 @@ export default function Home() {
       </motion.div>
 
       {/* Ritual Interaction Block */}
-      <div className="flex flex-col items-center text-center space-y-12 my-auto py-12">
+      <div className="flex flex-col items-center text-center space-y-12 my-auto py-12 z-10">
         <motion.div
           className="text-4xl md:text-6xl luxury-heading"
           initial={{ opacity: 0, y: 10 }}
@@ -57,7 +57,7 @@ export default function Home() {
         </motion.div>
       </div>
 
-      <div className="w-full max-w-4xl pb-12">
+      <div className="w-full max-w-4xl pb-12 z-10">
         <Navigation />
       </div>
 
@@ -75,7 +75,7 @@ export default function Home() {
         animate={{ opacity: 0.05 }}
         transition={{ duration: 2, delay: 1 }}
       >
-        <h1 className="text-[25vw] font-black tracking-tighter-mono uppercase text-white select-none">
+        <h1 className="text-[25vw] font-black tracking-tighter uppercase text-white select-none opacity-10">
           S12
         </h1>
       </motion.div>

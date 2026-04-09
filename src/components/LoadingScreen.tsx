@@ -4,8 +4,7 @@ import { motion } from 'framer-motion';
 
 /**
  * /distill: Minimalist monolithic loading sequence.
- * /animate: Fast fade to dark (200ms) transition.
- * /typeset: Wide tracking, thin weights per Brand DNA.
+ * /animate: Fast fade to dark (200ms) exit.
  */
 export const LoadingScreen = () => {
   return (
@@ -15,11 +14,10 @@ export const LoadingScreen = () => {
       animate={{ opacity: 1 }}
       exit={{ 
         opacity: 0,
-        transition: { duration: 0.4, ease: [0.4, 0, 1, 1] } 
+        transition: { duration: 0.3, ease: [0.4, 0, 1, 1] } 
       }}
     >
       <div className="flex flex-col items-center space-y-12">
-        {/* Brand Mark */}
         <div className="overflow-hidden">
           <motion.div 
             className="text-[14px] tracking-[0.6em] text-bone uppercase font-light"
@@ -31,7 +29,6 @@ export const LoadingScreen = () => {
           </motion.div>
         </div>
         
-        {/* Technical Progress Line - /distill */}
         <div className="w-48 h-[1px] bg-white/5 relative overflow-hidden">
           <motion.div 
             className="absolute inset-0 bg-bone origin-left"
@@ -44,7 +41,6 @@ export const LoadingScreen = () => {
           />
         </div>
 
-        {/* Status Trace */}
         <motion.div 
           className="text-[8px] tracking-[0.4em] text-text-muted uppercase"
           initial={{ opacity: 0 }}

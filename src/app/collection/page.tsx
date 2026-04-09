@@ -28,7 +28,7 @@ export default function Collection() {
     visible: { 
       opacity: 1, 
       y: 0,
-      transition: { duration: 1, ease: [0.22, 1, 0.36, 1] }
+      transition: { duration: 1, ease: "easeOut" }
     }
   };
 
@@ -36,14 +36,14 @@ export default function Collection() {
     <div className="px-6 md:px-12 py-12 relative z-10">
       <ScrollReveal>
         <header className="mb-48 flex flex-col md:flex-row justify-between items-baseline gap-4">
-          <div className="space-y-6">
-            <h1 className="text-5xl md:text-7xl luxury-heading leading-[0.8] mb-4">The Specimens</h1>
+          <div className="space-y-6 text-left">
+            <h1 className="text-5xl md:text-7xl luxury-heading leading-[0.8] mb-4 text-bone">The Specimens</h1>
             <div className="flex items-center gap-4">
               <div className="h-px w-12 bg-bone" />
               <p className="text-xs text-text-muted tracking-[0.4em] uppercase">Archive_Ref: S12_GLOBAL</p>
             </div>
           </div>
-          <div className="technical-label text-[9px] opacity-30 uppercase font-mono">
+          <div className="text-[9px] tracking-widest text-text-muted/40 uppercase font-mono">
             Scanning_Sequence: Active
           </div>
         </header>
@@ -71,15 +71,15 @@ export default function Collection() {
             >
               <Link 
                 href={`/collection/${look.id}`}
-                className={`relative ${aspect} block specimen-image-container group border border-transparent hover:border-bone/10 transition-all duration-700`}
+                className={`relative ${aspect} block specimen-image-container group border border-transparent hover:border-bone/10 transition-all duration-700 overflow-hidden`}
               >
-                {/* Main Image with theme-aware filtering via CSS class */}
+                {/* Main Image */}
                 <Image
                   src={look.image}
                   alt={look.name}
                   fill
-                  className={`object-cover grayscale silk-transition duration-[1.2s] ${
-                    hoveredId === look.id ? 'opacity-20 scale-105' : ''
+                  className={`object-cover grayscale transition-all duration-[1.2s] ${
+                    hoveredId === look.id ? 'opacity-20 scale-105' : 'opacity-80'
                   }`}
                   sizes={isLarge ? "1200px" : "600px"}
                 />
@@ -102,26 +102,26 @@ export default function Collection() {
                         />
                         <path d="M50,0 L50,100 M0,50 L100,50" strokeWidth="0.1" strokeDasharray="2,2" />
                         <circle cx="50" cy="50" r="40" strokeWidth="0.1" strokeDasharray="4,4" />
-                        <text x="5" y="10" className="fill-bone/40 font-mono text-[3px] uppercase">Specimen_Analysis: v2.4</text>
-                        <text x="5" y="95" className="fill-bone/40 font-mono text-[3px] uppercase">Node_Origin: {look.id}_MILAN</text>
+                        <text x="5" y="10" className="fill-bone/40 font-mono text-[3px] uppercase">Analysis_Active: v2.4</text>
+                        <text x="5" y="95" className="fill-bone/40 font-mono text-[3px] uppercase">ID_Node: {look.id}_S12</text>
                       </svg>
                     </motion.div>
                   )}
                 </AnimatePresence>
 
                 {/* Minimal Meta-data */}
-                <div className="absolute bottom-8 left-8 z-20 flex flex-col gap-2">
-                  <span className="font-mono text-[10px] text-bone tracking-widest opacity-40 group-hover:opacity-100 silk-transition">
-                    ID_{look.id}
+                <div className="absolute bottom-8 left-8 z-20 flex flex-col gap-2 pointer-events-none text-left">
+                  <span className="font-mono text-[10px] text-bone tracking-widest opacity-40 group-hover:opacity-100 transition-opacity">
+                    SPECIMEN_{look.id}
                   </span>
-                  <span className="text-[11px] text-bone tracking-[0.2em] uppercase opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 silk-transition">
+                  <span className="text-[11px] text-bone tracking-[0.2em] uppercase opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500 font-light">
                     {look.name}
                   </span>
                 </div>
 
                 {look.soldOut && (
                   <div className="absolute top-8 right-8 bg-background/90 px-4 py-2 border border-border z-20">
-                    <span className="text-[9px] text-text-muted tracking-widest uppercase">Vaulted</span>
+                    <span className="text-[9px] text-text-muted tracking-widest uppercase">Archive_Locked</span>
                   </div>
                 )}
               </Link>

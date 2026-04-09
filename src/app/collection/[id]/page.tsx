@@ -64,7 +64,7 @@ export default function LookDetail() {
           <div 
             className="absolute inset-0 pointer-events-none opacity-40 group-hover:opacity-100 transition-all duration-700"
             style={{
-              background: `radial-gradient(circle 300px at ${mousePos.x}% ${mousePos.y}%, rgba(232, 228, 223, 0.15), transparent 100%)`
+              background: `radial-gradient(circle 300px at ${mousePos.x}% ${mousePos.y}%, transparent 0%, rgba(0,0,0,0.6) 100%)`
             }}
           />
         </motion.div>
@@ -83,7 +83,7 @@ export default function LookDetail() {
                 className="relative flex items-center justify-center w-8 h-8 -translate-x-1/2 -translate-y-1/2"
               >
                 <div className="w-full h-full border border-bone/20 rounded-full animate-ping absolute opacity-20" />
-                <div className="w-1.5 h-1.5 bg-bone rounded-full" />
+                <div className="w-1.5 h-1.5 bg-bone rounded-full shadow-[0_0_10px_#e8e4df]" />
                 
                 <AnimatePresence>
                   {activeNode === node.id && (
@@ -91,11 +91,11 @@ export default function LookDetail() {
                       initial={{ opacity: 0, x: 10 }}
                       animate={{ opacity: 1, x: 20 }}
                       exit={{ opacity: 0, x: 10 }}
-                      className="absolute left-0 bg-background/90 border border-border p-4 w-48 backdrop-blur-md pointer-events-none"
+                      className="absolute left-0 bg-background/95 border border-border p-4 w-48 backdrop-blur-md pointer-events-none z-[50]"
                     >
-                      <div className="font-mono text-[8px] text-bone/40 mb-1 uppercase tracking-widest">Node_{node.id}</div>
+                      <div className="font-mono text-[8px] text-bone/40 mb-1 uppercase tracking-widest">Analysis_Node_{node.id}</div>
                       <div className="text-[10px] text-bone uppercase tracking-widest font-bold mb-2">{node.label}</div>
-                      <div className="text-[9px] text-text-muted uppercase leading-relaxed">{node.desc}</div>
+                      <div className="text-[9px] text-text-muted uppercase leading-relaxed font-light">{node.desc}</div>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -104,31 +104,31 @@ export default function LookDetail() {
           ))}
         </div>
 
-        <div className="absolute bottom-12 left-12 text-[10px] tracking-widest text-text-muted opacity-20 font-mono">
-          [ DEPTH_SCAN: {Math.round(mousePos.x)} / {Math.round(mousePos.y)} ]
+        <div className="absolute bottom-12 left-12 text-[9px] tracking-[0.5em] text-text-muted opacity-20 font-mono uppercase">
+          [ Depth_Probe: {Math.round(mousePos.x)} / {Math.round(mousePos.y)} ]
         </div>
       </section>
 
       {/* Architectural Marks & Details */}
-      <section className="px-6 md:px-12 py-48 relative z-10">
+      <section className="px-6 md:px-12 py-48 relative z-10 bg-background">
         <div className="max-w-[1800px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-48">
           <ScrollReveal>
-            <div className="space-y-24">
+            <div className="space-y-24 text-left">
               <header className="space-y-8">
                 <div className="flex items-center gap-4 text-[9px] tracking-[0.5em] text-text-muted uppercase">
-                  <Target size={10} /> Specimen_Protocol_{specimen.id}
+                  <Target size={10} /> Registry_Protocol_{specimen.id}
                 </div>
-                <h1 className="text-6xl md:text-8xl luxury-heading leading-[0.8]">{specimen.name}</h1>
+                <h1 className="text-6xl md:text-8xl luxury-heading leading-[0.8] text-bone">{specimen.name}</h1>
                 <div className="h-px w-24 bg-border" />
-                <h2 className="text-xl tracking-[0.3em] text-bone uppercase font-light">
+                <h2 className="text-xl tracking-[0.3em] text-bone uppercase font-light opacity-60">
                   {specimen.color} {"//"} {specimen.material}
                 </h2>
               </header>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                 <div className="space-y-6">
-                  <div className="flex items-center gap-2 text-[10px] tracking-widest text-text-muted uppercase">
-                    <Cpu size={12} /> Technical_Core
+                  <div className="flex items-center gap-2 text-[10px] tracking-widest text-text-muted uppercase font-mono">
+                    <Cpu size={12} /> Tech_Core
                   </div>
                   <div className="space-y-4">
                     {specimen.details.map((detail, i) => (
@@ -139,11 +139,11 @@ export default function LookDetail() {
                   </div>
                 </div>
                 <div className="space-y-6">
-                  <div className="flex items-center gap-2 text-[10px] tracking-widest text-text-muted uppercase">
-                    <Shield size={12} /> Protection_Class
+                  <div className="flex items-center gap-2 text-[10px] tracking-widest text-text-muted uppercase font-mono">
+                    <Shield size={12} /> Guard_Class
                   </div>
-                  <div className="text-[10px] text-bone/60 uppercase tracking-widest leading-loose font-mono">
-                    High-atmospheric interaction shielding. <br/>
+                  <div className="text-[10px] text-bone/40 uppercase tracking-widest leading-loose font-mono">
+                    Atmospheric interaction shielding. <br/>
                     Reinforced skeletal matrix v4.1. <br/>
                     Environmental sync: Active.
                   </div>
@@ -152,7 +152,7 @@ export default function LookDetail() {
 
               <div className="pt-12">
                 <button className={`button-ritual ${specimen.soldOut ? 'opacity-30 cursor-not-allowed' : ''}`}>
-                  <span className="relative z-10">{specimen.soldOut ? 'Vaulted_Specimen' : 'Add_to_Archive'}</span>
+                  <span className="relative z-10">{specimen.soldOut ? 'Archive_Locked' : 'Access_Specimen'}</span>
                 </button>
               </div>
             </div>
@@ -179,9 +179,9 @@ export default function LookDetail() {
                 </Link>
               </div>
 
-              <div className="text-[9px] tracking-[0.2em] text-text-muted/40 max-w-[320px] uppercase leading-[2.5] lg:text-right font-mono">
+              <div className="text-[9px] tracking-[0.3em] text-text-muted/40 max-w-[320px] uppercase leading-[2.5] lg:text-right font-mono italic">
                 Node_Source: Milan_Archive_4.0 <br/>
-                Sync_Status: {specimen.id === '09' ? 'Restricted' : 'Authenticated'} <br/>
+                Sync_Status: Verified_Secure <br/>
                 Material_Weight: 1.2kg (Forged) <br/>
                 Density_Coeff: 400gsm Technical_Silk
               </div>

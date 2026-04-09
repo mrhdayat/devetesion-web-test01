@@ -7,7 +7,6 @@ import { Navigation } from '@/components/Navigation';
 import { Footer } from '@/components/Footer';
 import { KineticCursor } from '@/components/KineticCursor';
 import { WaveForm } from '@/components/WaveForm';
-import { ChronoToggle } from '@/components/ChronoToggle';
 import { usePathname } from 'next/navigation';
 
 /**
@@ -54,9 +53,6 @@ export const ClientLayout = ({ children }: { children: React.ReactNode }) => {
 
       <KineticCursor />
       
-      {/* Dynamic Theme Control */}
-      <ChronoToggle />
-
       {/* Idea #10: Progress Indicator Overdrive */}
       <motion.div
         className="fixed top-0 left-0 right-0 h-[1px] bg-bone/40 z-[100] origin-left"
@@ -70,7 +66,7 @@ export const ClientLayout = ({ children }: { children: React.ReactNode }) => {
 
       {/* Idea #10: Silent Audio-Visual Spectrum (Bottom Left) */}
       <div className="fixed bottom-12 left-12 z-50 group hidden md:block">
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-3 text-left">
           <div className="text-[7px] font-mono tracking-[0.4em] text-bone/20 uppercase">Acoustic_Profile: Ambient</div>
           <WaveForm />
         </div>

@@ -3,78 +3,45 @@
 @tailwind utilities;
 
 :root {
-  /* SHARED FOUNDATION */
-  --color-bone: #e8e4df;
-  --color-text: #f0f0f0;
-  --tracking-widest: 0.3em;
-  --silk-ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* 
- * CHRONO-PROTOCOLS OVERDRIVE 
- */
-
-/* DAWN (ALPHA): FROSTED VOID */
-[data-chrono="dawn"] {
-  --color-background: #080a0f;
-  --color-surface: #0d1117;
-  --color-border: #1e262f;
-  --color-text-muted: #5c6a7a;
-  --color-accent: #a5b4fc;
-  --glow-opacity: 0.15;
-}
-
-/* DAY (BETA): CLINICAL STERILITY */
-[data-chrono="day"] {
-  --color-background: #151515;
-  --color-surface: #1c1c1c;
-  --color-border: #333333;
-  --color-text-muted: #888888;
-  --color-accent: #ffffff;
-  --glow-opacity: 0.05;
-}
-
-/* DUSK (GAMMA): ARCHIVAL OBSIDIAN */
-[data-chrono="dusk"] {
+  /* THE SINGLE SOURCE OF TRUTH: OBSIDIAN ARCHIVE */
   --color-background: #0a0a0a;
   --color-surface: #121214;
+  --color-surface-raised: #1a1a1e;
   --color-border: #2a2a2e;
+  --color-bone: #e8e4df;
+  --color-text: #f0f0f0;
   --color-text-muted: #6a6a6e;
   --color-accent: #c0c0c0;
+  
+  --tracking-widest: 0.3em;
+  --silk-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --glow-opacity: 0.1;
-}
-
-/* NIGHT (DELTA): ABSOLUTE VOID */
-[data-chrono="night"] {
-  --color-background: #020203;
-  --color-surface: #050507;
-  --color-border: #111113;
-  --color-text-muted: #3a3a3e;
-  --color-accent: #4f4f4f;
-  --glow-opacity: 0.3;
 }
 
 @layer base {
   body {
-    @apply antialiased overflow-x-hidden cursor-none;
-    background-color: var(--color-background);
-    color: var(--color-text);
+    @apply antialiased overflow-x-hidden cursor-none bg-background text-text;
     font-family: 'Helvetica Neue', Arial, sans-serif;
     font-weight: 300;
-    transition: background-color 1.5s var(--silk-ease), color 1.5s var(--silk-ease);
   }
 
+  /* Static Grain Overlay */
   body::before {
     content: "";
-    @apply fixed inset-0 z-[9999] pointer-events-none opacity-[0.05];
+    @apply fixed inset-0 z-[9999] pointer-events-none opacity-[0.03];
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
   }
 
+  /* Global Flashlight Atmosphere */
   body::after {
     content: "";
     @apply fixed inset-0 z-[1] pointer-events-none;
     background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), transparent 0%, rgba(0,0,0,var(--glow-opacity)) 100%);
     transition: background 0.1s linear;
+  }
+
+  h1, h2, h3, h4 {
+    @apply text-bone uppercase tracking-[0.3em] font-light leading-[1.1];
   }
 }
 
@@ -91,24 +58,37 @@
     @apply relative border border-border px-12 py-5 text-[10px] tracking-[0.4em] uppercase text-bone overflow-hidden transition-all duration-700;
   }
 
+  .button-ritual::after {
+    content: "";
+    @apply absolute inset-0 bg-bone translate-y-full transition-transform duration-700 ease-[0.22,1,0.36,1];
+  }
+
+  .button-ritual:hover {
+    @apply text-background border-bone;
+  }
+
+  .button-ritual:hover::after {
+    @apply translate-y-0;
+  }
+
   .specimen-image-container {
     @apply relative overflow-hidden bg-surface silk-transition;
     box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
   }
 
   .specimen-image-container img {
-    @apply silk-transition duration-1000 grayscale;
-    filter: brightness(var(--img-brightness, 0.8));
+    @apply silk-transition duration-1000 grayscale opacity-80;
   }
 
-  [data-chrono="night"] .specimen-image-container img { filter: brightness(0.2) grayscale(1); }
-  [data-chrono="dawn"] .specimen-image-container img { filter: brightness(0.6) sepia(0.2) hue-rotate(180deg); }
-  [data-chrono="day"] .specimen-image-container img { filter: brightness(0.95) contrast(1.1); }
-  
   .bg-text-vertical {
-    @apply fixed -left-12 top-1/2 -translate-y-1/2 rotate-90 text-[18vh] font-bold opacity-[0.03] pointer-events-none uppercase whitespace-nowrap z-0 select-none;
+    @apply fixed -left-12 top-1/2 -translate-y-1/2 rotate-90 text-[18vh] font-bold opacity-[0.02] pointer-events-none uppercase whitespace-nowrap z-0 select-none;
     letter-spacing: 0.4em;
     color: var(--color-accent);
-    transition: color 1.5s var(--silk-ease);
   }
+}
+
+@layer utilities {
+  .tracking-widest { letter-spacing: var(--tracking-widest); }
+  .tracking-wider { letter-spacing: 0.1em; }
+  .tracking-wide { letter-spacing: 0.05em; }
 }
